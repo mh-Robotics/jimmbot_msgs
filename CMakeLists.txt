@@ -1,26 +1,24 @@
-cmake_minimum_required(VERSION 2.8.3)
+cmake_minimum_required(VERSION 3.8)
 project(jimmbot_msgs)
 
-add_compile_options(-std=c++17)
+if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+  add_compile_options(-Wall -Wextra -Wpedantic)
+endif()
 
-find_package(catkin REQUIRED COMPONENTS
-  std_msgs
-  message_generation
+find_package(ament_cmake REQUIRED)
+find_package(rosidl_default_generators REQUIRED)
+find_package(std_msgs REQUIRED)
+
+rosidl_generate_interfaces(${PROJECT_NAME}
+  "msg/CanFrame.msg"
+  "msg/CanFrameArray.msg"
+  "msg/CanFrameArrayStamped.msg"
+  "msg/CanFrameStamped.msg"
+  "msg/ExtnData.msg"
+  "msg/ExtnDataStamped.msg"
+  DEPENDENCIES std_msgs
 )
 
-add_message_files(
-  FILES
-  CanFrame.msg
-  CanFrameArray.msg
-  CanFrameArrayStamped.msg
-  CanFrameStamped.msg
-  ExtnData.msg
-  ExtnDataStamped.msg
-)
+ament_export_dependencies(rosidl_default_runtime)
 
-generate_messages(
-  DEPENDENCIES
-  std_msgs
-)
-
-catkin_package(CATKIN_DEPENDS std_msgs message_runtime)
+ament_package()
